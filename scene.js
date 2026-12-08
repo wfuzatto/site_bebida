@@ -52,7 +52,7 @@ shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#
 shader.fragmentShader=shader.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,0.16,brisaMask);');
 shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,0.43,brisaMask);');};m.customProgramCacheKey=()=> 'brisa-can-v8';m.needsUpdate=true;});});
 // Photographic fruit assets, with the existing 3D fruit as a fallback.
-const fruitPhotoFiles=['meio_maracujá_roxo_suculento.png','limão_verde_realista_em_transparência.png','uva_roxa_realista_isolada.png'];
+const fruitPhotoFiles=['Imagem do ChatGPT 7 de dez. de 2026, 22_50_39-3.png','Imagem do ChatGPT 7 de dez. de 2026, 22_50_35-2.png','Imagem do ChatGPT 7 de dez. de 2026, 22_50_30-1.png'];
 const fruitPhotos=[null,null,null];
 const fruitSprites=fruits.map(({g})=>{const sprite=new T.Sprite(new T.SpriteMaterial({transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false}));sprite.scale.set(.99,.99,1);sprite.visible=false;g.add(sprite);return sprite});
 fruitPhotoFiles.forEach((file,i)=>{new T.TextureLoader().load(new URL('./'+encodeURIComponent(file),import.meta.url).href,map=>{map.colorSpace=T.SRGBColorSpace;map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());fruitPhotos[i]=map;},undefined,()=>console.warn('Fruit photo unavailable:',file));});
